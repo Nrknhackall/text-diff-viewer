@@ -16,7 +16,9 @@ def make_diff(before:str,after:str,fromfile:str="before",tofile:str="after",cont
 def compare_files(before:Path,after:Path,output:Path|None=None,context:int=3)->str:
     left,right=before.resolve(),after.resolve()
     if output is not None and output.resolve() in (left,right): raise ValueError("output must not overwrite either input")
-    try: a=before.read_text(encoding="utf-8-sig"); b=after.read_text(encoding="utf-8-sig")
+    try:
+        with before.open("r", encoding="utf-8-sig", newline="") as stream: a=stream.read()
+        with after.open("r", encoding="utf-8-sig", newline="") as stream: b=stream.read()
     except UnicodeError as exc: raise ValueError("both inputs must be UTF-8 text") from exc
     result=make_diff(a,b,before.name,after.name,context)
     if output is not None:

@@ -1,6 +1,6 @@
 # Text Diff Viewer
 
-Create a unified line diff between two local UTF-8 text files. The inputs are read only. Send output to the console or save it atomically to a separate file.
+Create a unified line diff between two local UTF-8 text files. The inputs are read only, and original line endings are preserved so CRLF/LF-only changes remain visible. Send output to the console or save it atomically to a separate file.
 
 ```powershell
 py -3.12 .\text_diff_viewer.py .\old.txt .\new.txt
